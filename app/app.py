@@ -1,11 +1,8 @@
 
+
 import streamlit as st
 from pathlib import Path
 import base64
-
-# =========================================================
-# PAGE CONFIGURATION
-# =========================================================
 
 st.set_page_config(
     page_title="VIIRS | Nightlight Analytics",
@@ -14,9 +11,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# =========================================================
-# DESIGN
-# =========================================================
+# ---------------- DESIGN ----------------
 
 st.markdown("""
 <style>
@@ -60,11 +55,10 @@ h1, h2, h3, p {
     border-radius: 22px;
     overflow: hidden;
     border: 1px solid #383650;
-    background-position: center center;
+    background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     margin-bottom: 35px;
-    box-sizing: border-box;
 }
 
 .eyebrow {
@@ -72,16 +66,13 @@ h1, h2, h3, p {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
-    text-transform: uppercase;
 }
 
 .hero h1 {
-    color: #FFFFFF;
     font-size: 44px;
     font-weight: 800;
     margin: 18px 0 12px;
     letter-spacing: -1.5px;
-    text-shadow: 0 2px 15px rgba(0,0,0,0.35);
 }
 
 .hero p {
@@ -89,19 +80,17 @@ h1, h2, h3, p {
     font-size: 16px;
     max-width: 590px;
     line-height: 1.8;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
 }
 
 /* SECTION */
 
 .section-heading {
-    color: #E9EAF2;
     font-size: 21px;
     font-weight: 700;
     margin: 35px 0 18px;
 }
 
-/* METRIC CARDS */
+/* METRICS */
 
 .metric-card {
     background: #1A2030;
@@ -125,7 +114,7 @@ h1, h2, h3, p {
     margin-top: 13px;
 }
 
-/* INFORMATION CARDS */
+/* INFO CARDS */
 
 .info-card {
     background: #1A2030;
@@ -147,8 +136,6 @@ h1, h2, h3, p {
     line-height: 1.8;
 }
 
-/* FOOTER */
-
 .footer {
     border-top: 1px solid #30384B;
     margin-top: 55px;
@@ -159,114 +146,89 @@ h1, h2, h3, p {
     letter-spacing: 1.5px;
 }
 
+[data-testid="stMetric"] {
+    background: #1A2030;
+    border: 1px solid #30384B;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #9DA8BD;
+}
+
+[data-testid="stMetricValue"] {
+    color: #D2C2F5;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# HERO BACKGROUND IMAGE
-# =========================================================
+# ---------------- EARTH IMAGE ----------------
 
 image_path = Path(__file__).parent / "assets" / "earth_night.png"
 
-hero_background = ""
-
-if image_path.is_file():
-
+if image_path.exists():
     with open(image_path, "rb") as image_file:
         encoded_image = base64.b64encode(
             image_file.read()
-        ).decode("utf-8")
+        ).decode()
 
-    hero_background = f"""
-        background-image:
-            linear-gradient(
-                90deg,
-                rgba(10, 15, 30, 0.88) 0%,
-                rgba(10, 15, 30, 0.58) 48%,
-                rgba(10, 15, 30, 0.12) 100%
-            ),
-            url("data:image/png;base64,{encoded_image}");
+    background_style = f"""
+    background-image:
+    linear-gradient(
+        90deg,
+        rgba(10,15,30,0.92) 0%,
+        rgba(10,15,30,0.65) 48%,
+        rgba(10,15,30,0.10) 100%
+    ),
+    url('data:image/png;base64,{encoded_image}');
     """
-
 else:
+    background_style = "background: linear-gradient(120deg,#25233B,#1B2638);"
 
-    hero_background = """
-        background-image: linear-gradient(
-            120deg,
-            #25233B,
-            #1B2638
-        );
-    """
-
-# =========================================================
-# HERO SECTION
-# =========================================================
-
-st.markdown(
-    f"""
-    <div class="hero" style="{hero_background}">
-
-        <div class="eyebrow">
-            SATELLITE DATA · MACHINE LEARNING · 2020
-        </div>
-
-        <h1>VIIRS Nighttime Lights</h1>
-
-        <p>
-            Discovering global patterns of artificial light through
-            satellite observations, geospatial analysis and
-            unsupervised machine learning.
-        </p>
-
+st.markdown(f"""
+<div class="hero" style="{background_style}">
+    <div class="eyebrow">
+        SATELLITE DATA · MACHINE LEARNING · 2020
     </div>
-    """,
-    unsafe_allow_html=True
-)
-
-if not image_path.is_file():
-    st.warning(
-        "Background image not found. "
-        "Please check that app/assets/earth_night.png "
-        "is uploaded to the GitHub repository."
-    )
+    <h1>VIIRS Nighttime Lights</h1>
+    <p>
+        Discovering global patterns of artificial light through
+        satellite observations, geospatial analysis and
+        unsupervised machine learning.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 
-# =========================================================
-# PROJECT DATA SUMMARY
-# =========================================================
+# ---------------- PROJECT OVERVIEW ----------------
 
 st.markdown(
-    '<div class="section-heading">Dataset at a Glance</div>',
+    '<div class="section-heading">Project Overview</div>',
     unsafe_allow_html=True
 )
 
-c1, c2, c3 = st.columns(3, gap="large")
+c1, c2, c3 = st.columns(3)
 
 metrics = [
-    (c1, "OBSERVATIONS", "100,000"),
-    (c2, "MISSING VALUES", "0"),
-    (c3, "DUPLICATES", "0")
+    (c1, "DATASET", "VIIRS 2020"),
+    (c2, "OBSERVATIONS", "100,000"),
+    (c3, "ML ALGORITHMS", "03")
 ]
 
 for col, label, value in metrics:
-
     with col:
-
-        st.markdown(
-            f"""
-            <div class="metric-card">
-                <div class="metric-label">{label}</div>
-                <div class="metric-value">{value}</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-label">{label}</div>
+            <div class="metric-value">{value}</div>
+        </div>
+        """, unsafe_allow_html=True)
 
 
-# =========================================================
-# RESEARCH OVERVIEW
-# =========================================================
+# ---------------- RESEARCH ----------------
 
 st.markdown(
     '<div class="section-heading">Research Overview</div>',
@@ -276,55 +238,41 @@ st.markdown(
 left, right = st.columns([1.25, 1], gap="large")
 
 with left:
-
     st.markdown("""
     <div class="info-card">
-
         <h3>🌍 Research Objective</h3>
-
         <p>
         This project analyses nighttime light intensity using
         satellite observations from the VIIRS 2020 dataset.
         </p>
-
         <p>
         Geographic coordinates and radiance values are used
         to explore spatial patterns through unsupervised
         machine learning.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
-
 with right:
-
     st.markdown("""
     <div class="info-card">
-
         <h3>⚙️ Machine Learning Methods</h3>
-
         <p>01 — K-Means Clustering</p>
         <p>02 — DBSCAN</p>
         <p>03 — Agglomerative Clustering</p>
-
         <p>
-        Three approaches are compared to investigate
-        spatial clustering patterns and evaluate
+        Three approaches are compared to evaluate
         clustering performance.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
 
-# =========================================================
-# FOOTER
-# =========================================================
+# ---------------- FOOTER ----------------
 
 st.markdown("""
 <div class="footer">
-    VIIRS NIGHTTIME LIGHTS ANALYTICS · 2020
+VIIRS NIGHTTIME LIGHTS ANALYTICS · 2020
 </div>
 """, unsafe_allow_html=True)
 
