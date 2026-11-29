@@ -164,31 +164,46 @@ h1, h2, h3, p {
 """, unsafe_allow_html=True)
 
 
+
 # ---------------- EARTH IMAGE ----------------
 
 image_path = Path(__file__).parent / "assets" / "earth_night.png"
 
-if image_path.exists():
+if image_path.is_file():
     with open(image_path, "rb") as image_file:
-        encoded_image = base64.b64encode(
-            image_file.read()
-        ).decode()
+        encoded_image = base64.b64encode(image_file.read()).decode("utf-8")
 
     background_style = f"""
-    background-image:
-    linear-gradient(
-        90deg,
-        rgba(10,15,30,0.92) 0%,
-        rgba(10,15,30,0.65) 48%,
-        rgba(10,15,30,0.10) 100%
-    ),
-    url('data:image/png;base64,{encoded_image}');
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(10, 15, 30, 0.88) 0%,
+                rgba(10, 15, 30, 0.58) 48%,
+                rgba(10, 15, 30, 0.12) 100%
+            ),
+            url("data:image/png;base64,{encoded_image}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     """
 else:
-    background_style = "background: linear-gradient(120deg,#25233B,#1B2638);"
+    background_style = """
+        background: linear-gradient(120deg, #25233B, #1B2638);
+    """
 
 st.markdown(f"""
-<div class="hero" style="{background_style}">
+<div class="hero" style="
+    {background_style}
+    min-height: 420px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 18px;
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+">
     <div class="eyebrow">
         SATELLITE DATA · MACHINE LEARNING · 2020
     </div>
@@ -200,6 +215,7 @@ st.markdown(f"""
     </p>
 </div>
 """, unsafe_allow_html=True)
+
 
 
 # ---------------- PROJECT OVERVIEW ----------------
