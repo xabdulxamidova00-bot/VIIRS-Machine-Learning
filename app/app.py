@@ -168,12 +168,17 @@ h1, h2, h3, p {
 # ---------------- EARTH IMAGE ----------------
 
 image_path = Path(__file__).parent / "assets" / "earth_night.png"
-st.write("Image exists:", image_path.exists())
-st.write("Image path:", str(image_path))
 
 if image_path.is_file():
+
     with open(image_path, "rb") as image_file:
-        encoded_image = base64.b64encode(image_file.read()).decode("utf-8")
+        image_bytes = image_file.read()
+
+    encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+
+    st.write("Image exists:", True)
+    st.write("Image file size:", len(image_bytes))
+    st.write("Encoded image length:", len(encoded_image))
 
     background_style = f"""
         background-image:
@@ -184,40 +189,104 @@ if image_path.is_file():
                 rgba(10, 15, 30, 0.12) 100%
             ),
             url("data:image/png;base64,{encoded_image}");
+
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+
+        min-height: 420px;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 18px;
+        padding: 65px 55px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
     """
+
 else:
+
+    st.warning(f"Background image not found: {image_path}")
+
     background_style = """
-        background: linear-gradient(120deg, #25233B, #1B2638);
+        background: linear-gradient(
+            120deg,
+            #25233B,
+            #1B2638
+        );
+
+        min-height: 420px;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 18px;
+        padding: 65px 55px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
     """
 
-st.markdown(f"""
-<div class="hero" style="
-    {background_style}
-    min-height: 420px;
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 18px;
-    padding: 65px 55px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-">
-    <div class="eyebrow">
-        SATELLITE DATA · MACHINE LEARNING · 2020
-    </div>
-    <h1>VIIRS Nighttime Lights</h1>
-    <p>
-        Discovering global patterns of artificial light through
-        satellite observations, geospatial analysis and
-        unsupervised machine learning.
-    </p>
-</div>
-""", unsafe_allow_html=True)
 
+st.markdown(
+    f"""
+    <div class="hero" style="{background_style}">
+
+        <div class="eyebrow">
+            SATELLITE DATA · MACHINE LEARNING · 2020
+        </div>
+
+        <h1>VIIRS Nighttime Lights</h1>
+
+        <p>
+            Discovering global patterns of artificial light through
+            satellite observations, geospatial analysis and
+            unsupervised machine learning.
+        </p>
+
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ---------------- PROJECT OVERVIEW ----------------
+
+st.markdown(
+    '<div class="section-heading">Project Overview</div>',
+    unsafe_allow_html=True
+)
+
+c1, c2, c3 = st.columns(3)
+
+metrics = [
+    (c1, "DATASET", "VIIRS 2020"),
+    (c2, "OBSERVATIONS", "100,000"),
+    (c3, "ML ALGORITHMS", "03")
+]
+
+for col, label, value in metrics:
+
+    with col:
+
+        st.markdown(
+            f"""
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    {label}
+                </div>
+
+                <div class="metric-value">
+                    {value}
+                </div>
+
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
 
 # ---------------- PROJECT OVERVIEW ----------------
