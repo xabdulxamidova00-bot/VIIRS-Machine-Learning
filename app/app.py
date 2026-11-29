@@ -168,6 +168,8 @@ h1, h2, h3, p {
 # ---------------- EARTH IMAGE ----------------
 
 image_path = Path(__file__).parent / "assets" / "earth_night.png"
+st.write("Image exists:", image_path.exists())
+st.write("Image path:", str(image_path))
 
 if image_path.is_file():
     with open(image_path, "rb") as image_file:
