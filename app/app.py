@@ -165,6 +165,7 @@ h1, h2, h3, p {
 
 
 
+
 # ---------------- EARTH IMAGE ----------------
 
 image_path = Path(__file__).parent / "assets" / "earth_night.png"
@@ -176,11 +177,7 @@ if image_path.is_file():
 
     encoded_image = base64.b64encode(image_bytes).decode("utf-8")
 
-    st.write("Image exists:", True)
-    st.write("Image file size:", len(image_bytes))
-    st.write("Encoded image length:", len(encoded_image))
-
-    background_style = f"""
+    hero_background = f"""
         background-image:
             linear-gradient(
                 90deg,
@@ -189,50 +186,28 @@ if image_path.is_file():
                 rgba(10, 15, 30, 0.12) 100%
             ),
             url("data:image/png;base64,{encoded_image}");
-
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-
-        min-height: 420px;
-        width: 100%;
-        box-sizing: border-box;
-        border-radius: 18px;
-        padding: 65px 55px;
-
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
     """
 
 else:
-
-    st.warning(f"Background image not found: {image_path}")
-
-    background_style = """
+    hero_background = """
         background: linear-gradient(
             120deg,
             #25233B,
             #1B2638
         );
-
-        min-height: 420px;
-        width: 100%;
-        box-sizing: border-box;
-        border-radius: 18px;
-        padding: 65px 55px;
-
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
     """
 
 
+# ---------------- HERO SECTION ----------------
+
 st.markdown(
     f"""
-    <div class="hero" style="{background_style}">
+    <div class="hero" style="
+        {hero_background}
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    ">
 
         <div class="eyebrow">
             SATELLITE DATA · MACHINE LEARNING · 2020
